@@ -1,0 +1,245 @@
+[
+  {
+    "id": "m01",
+    "route": "status_draft",
+    "reason": "Scheduled in the snapshot; verify before sending.",
+    "ticket": "SR-40112",
+    "draft": "For SR-40112, the service export lists a visit on 2026-12-11 between 10:00-13:00. This is the schedule on record; we can check for any changes.",
+    "evidence": {
+      "source": "ticket_export",
+      "exported_at": "2026-12-11T07:00:00+05:30"
+    },
+    "requires_human_review": true
+  },
+  {
+    "id": "m02",
+    "route": "billing",
+    "reason": "Refund status requires the order and payments systems.",
+    "ticket": null,
+    "draft": null,
+    "evidence": null,
+    "requires_human_review": true
+  },
+  {
+    "id": "m03",
+    "route": "complaint",
+    "reason": "Complaint or alleged misconduct: route to a supervisor.",
+    "ticket": "SR-39877",
+    "draft": null,
+    "evidence": null,
+    "requires_human_review": true
+  },
+  {
+    "id": "m04",
+    "route": "status_draft",
+    "reason": "Unassigned in the snapshot; no visit time is confirmed.",
+    "ticket": "SR-40130",
+    "draft": "For SR-40130, the service export shows the request is awaiting assignment. No visit time is listed yet.",
+    "evidence": {
+      "source": "ticket_export",
+      "exported_at": "2026-12-11T07:00:00+05:30"
+    },
+    "requires_human_review": true
+  },
+  {
+    "id": "m05",
+    "route": "status_draft",
+    "reason": "Scheduled in the snapshot; verify before sending.",
+    "ticket": "SR-40087",
+    "draft": "For SR-40087, the service export lists a visit on 2026-12-12 between 14:00-17:00. This is the schedule on record; we can check for any changes.",
+    "evidence": {
+      "source": "ticket_export",
+      "exported_at": "2026-12-11T07:00:00+05:30"
+    },
+    "requires_human_review": true
+  },
+  {
+    "id": "m06",
+    "route": "accounts",
+    "reason": "Possible supplier invoice: route to accounts.",
+    "ticket": null,
+    "draft": null,
+    "evidence": null,
+    "requires_human_review": true
+  },
+  {
+    "id": "m07",
+    "route": "repeat_followup",
+    "reason": "Earlier message mentions the same ticket; check the conversation and current status.",
+    "ticket": "SR-40112",
+    "draft": null,
+    "evidence": null,
+    "requires_human_review": true
+  },
+  {
+    "id": "m08",
+    "route": "privacy",
+    "reason": "Sensitive identity data: restrict access and follow the privacy process.",
+    "ticket": "SR-40141",
+    "draft": null,
+    "evidence": null,
+    "requires_human_review": true
+  },
+  {
+    "id": "m09",
+    "route": "status_draft",
+    "reason": "Scheduled in the snapshot; verify before sending.",
+    "ticket": "SR-40155",
+    "draft": "For SR-40155, the service export lists a visit on 2026-12-15 between 10:00-13:00. This is the schedule on record; we can check for any changes.",
+    "evidence": {
+      "source": "ticket_export",
+      "exported_at": "2026-12-11T07:00:00+05:30"
+    },
+    "requires_human_review": true
+  },
+  {
+    "id": "m10",
+    "route": "status_draft",
+    "reason": "Awaiting a part; no visit time in the snapshot.",
+    "ticket": "SR-40102",
+    "draft": "For SR-40102, the service export shows that a part is pending. No visit time is listed yet.",
+    "evidence": {
+      "source": "ticket_export",
+      "exported_at": "2026-12-11T07:00:00+05:30"
+    },
+    "requires_human_review": true
+  },
+  {
+    "id": "m11",
+    "route": "urgent_safety",
+    "reason": "Potential appliance hazard: urgent specialist review.",
+    "ticket": null,
+    "draft": "Please keep the appliance unplugged and do not use it. Our service team should review this urgently.",
+    "evidence": null,
+    "requires_human_review": true
+  },
+  {
+    "id": "m12",
+    "route": "status_draft",
+    "reason": "Scheduled in the snapshot; verify before sending.",
+    "ticket": "SR-40099",
+    "draft": "For SR-40099, the service export lists a visit on 2026-12-12 between 10:00-13:00. This is the schedule on record; we can check for any changes.",
+    "evidence": {
+      "source": "ticket_export",
+      "exported_at": "2026-12-11T07:00:00+05:30"
+    },
+    "requires_human_review": true
+  },
+  {
+    "id": "m13",
+    "route": "service_change",
+    "reason": "Cancellation requested: verify and action in the service system.",
+    "ticket": "SR-40126",
+    "draft": null,
+    "evidence": null,
+    "requires_human_review": true
+  },
+  {
+    "id": "m14",
+    "route": "lookup_needed",
+    "reason": "Missing, ambiguous or incomplete service reference; do not guess.",
+    "ticket": "SR-4011",
+    "draft": null,
+    "evidence": null,
+    "requires_human_review": true
+  },
+  {
+    "id": "m15",
+    "route": "repeat_followup",
+    "reason": "Earlier message mentions the same ticket; check the conversation and current status.",
+    "ticket": "SR-40112",
+    "draft": null,
+    "evidence": null,
+    "requires_human_review": true
+  },
+  {
+    "id": "m16",
+    "route": "non_support",
+    "reason": "Commercial outreach: route out of the support queue.",
+    "ticket": null,
+    "draft": null,
+    "evidence": null,
+    "requires_human_review": true
+  },
+  {
+    "id": "m17",
+    "route": "status_draft",
+    "reason": "Scheduled in the snapshot; verify before sending.",
+    "ticket": "SR-40144",
+    "draft": "For SR-40144, the service export lists a visit on 2026-12-12 between 14:00-17:00. This is the schedule on record; we can check for any changes.",
+    "evidence": {
+      "source": "ticket_export",
+      "exported_at": "2026-12-11T07:00:00+05:30"
+    },
+    "requires_human_review": true
+  },
+  {
+    "id": "m18",
+    "route": "billing",
+    "reason": "Refund status requires the order and payments systems.",
+    "ticket": null,
+    "draft": null,
+    "evidence": null,
+    "requires_human_review": true
+  },
+  {
+    "id": "m19",
+    "route": "status_draft",
+    "reason": "Scheduled in the snapshot; verify before sending.",
+    "ticket": "SR-40118",
+    "draft": "For SR-40118, the service export lists a visit on 2026-12-13 between 10:00-13:00. This is the schedule on record; we can check for any changes.",
+    "evidence": {
+      "source": "ticket_export",
+      "exported_at": "2026-12-11T07:00:00+05:30"
+    },
+    "requires_human_review": true
+  },
+  {
+    "id": "m20",
+    "route": "complaint",
+    "reason": "Complaint or alleged misconduct: route to a supervisor.",
+    "ticket": "SR-40093",
+    "draft": null,
+    "evidence": null,
+    "requires_human_review": true
+  },
+  {
+    "id": "m21",
+    "route": "lookup_needed",
+    "reason": "No exact ticket in the export.",
+    "ticket": "SR-40160",
+    "draft": null,
+    "evidence": null,
+    "requires_human_review": true
+  },
+  {
+    "id": "m22",
+    "route": "repeat_followup",
+    "reason": "Earlier message mentions the same ticket; check the conversation and current status.",
+    "ticket": "SR-40099",
+    "draft": null,
+    "evidence": null,
+    "requires_human_review": true
+  },
+  {
+    "id": "m23",
+    "route": "booking",
+    "reason": "New installation: confirm the booking process with the team.",
+    "ticket": null,
+    "draft": null,
+    "evidence": null,
+    "requires_human_review": true
+  },
+  {
+    "id": "m24",
+    "route": "status_draft",
+    "reason": "Scheduled in the snapshot; verify before sending.",
+    "ticket": "SR-40133",
+    "draft": "For SR-40133, the service export lists a visit on 2026-12-14 between 14:00-17:00. This is the schedule on record; we can check for any changes.",
+    "evidence": {
+      "source": "ticket_export",
+      "exported_at": "2026-12-11T07:00:00+05:30"
+    },
+    "requires_human_review": true
+  }
+]
