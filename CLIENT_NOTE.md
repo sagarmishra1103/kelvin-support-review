@@ -2,7 +2,7 @@
 
 Hi,
 
-I built a local review queue for the 24 messages. It routes requests and prepares a draft for routine service-status questions when the ticket matches exactly. Each draft cites the export time in the queue. Your team can check the live ticket, edit the wording and send it through your existing inbox. Nothing is sent automatically.
+I built a local Streamlit review dashboard and queue for the 24 messages. Your team can filter routes, edit drafts, record a review decision and export the session's results. It routes requests and prepares a draft for routine service-status questions when the ticket matches exactly. Each draft cites the export time in the queue. Your team can check the live ticket, edit the wording and send it through your existing inbox. Nothing is sent automatically.
 
 I would push back on replying to every email by Monday. The export is a single 07:00 snapshot, and it cannot establish a technician's current arrival time. Some messages involve a potential appliance hazard, sensitive identity documents, complaints, cancellations or refunds. Others are supplier or sales mail. Sending the whole export and inbox to a model would expose more information than this task needs. The prototype runs locally and removes the example phone and ID numbers from its fixture.
 

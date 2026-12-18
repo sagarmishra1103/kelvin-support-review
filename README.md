@@ -2,7 +2,28 @@
 
 A local, deterministic first pass for the fictional Kelvin Home Appliances inbox. It routes each message and drafts a response for routine service-status questions using only an exact ticket match. Every row requires human review. Nothing connects to or sends email.
 
-## Run
+## Streamlit review dashboard
+
+The dashboard runs the same JavaScript workflow through a local Node.js bridge. It provides route filters, masked source previews, editable drafts, review dispositions and a JSON export. It never sends email.
+
+Requirements are Node.js 20+ and Python 3.11+. In a Python virtual environment, run
+
+~~~sh
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+~~~
+
+Open the local URL printed by Streamlit. The fictional sample loads by default. An optional JSON upload must follow the schema in [data/sample.json](data/sample.json). Use fictional data only for this demo. Masking is best effort and the app is not a production privacy boundary.
+
+Reviews are held in the current Streamlit session. Export the queue before closing the tab. The export includes edited drafts and notes, so check it before sharing. There is no durable storage, authentication or live ticket connection.
+
+Run the additional Python checks from the repository root
+
+~~~sh
+python -m unittest discover -s test -p "test_*.py"
+~~~
+
+## Command-line workflow
 
 Install Node.js 20 or newer. No API key or dependencies are required.
 
