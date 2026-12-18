@@ -1,9 +1,11 @@
 """Local helpers for the Streamlit review dashboard."""
 import json
 import re
-import subprocess
 from datetime import date, datetime
 from pathlib import Path
+from urllib import error, request
+
+from workflow import process_inbox
 
 ROOT = Path(__file__).resolve().parent
 MAX_BYTES = 2_000_000
@@ -11,7 +13,7 @@ DISPOSITIONS = ("Pending", "Reviewed", "Needs follow-up")
 
 
 def validate_input(data):
-    """Validate fields used by the workflow and drafts before invoking Node."""
+    """Validate fields used by the workflow and drafts before processing."""
     if not isinstance(data, dict):
         raise ValueError("Expected a JSON object.")
     inbox = data.get("inbox")
@@ -51,6 +53,8 @@ def validate_input(data):
             raise ValueError("Each ticket needs a status.")
         if ticket["status"] == "scheduled":
             try:
+                if not isinstance(ticket["visit_date"], str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", ticket["visit_date"]):
+                    raise ValueError()
                 date.fromisoformat(ticket["visit_date"])
                 slot = ticket["slot"]
                 if not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d-(?:[01]\d|2[0-3]):[0-5]\d", slot):
@@ -71,24 +75,25 @@ def load_input(raw):
 
 
 def run_workflow(data):
-    validate_input(data)
+    return process_inbox(validate_input(data))
+
+
+def request_workflow(data, port=8000):
+    """Call the local FastAPI service without transmitting data off the PC."""
+    import os
+    port = int(os.environ.get("KELVIN_API_PORT", port))
+    if not 1024 <= port <= 65535:
+        raise ValueError("Invalid local API port.")
+    payload = json.dumps(data, ensure_ascii=False).encode("utf-8")
+    req = request.Request(
+        f"http://127.0.0.1:{port}/process", data=payload,
+        headers={"Content-Type": "application/json"}, method="POST",
+    )
     try:
-        result = subprocess.run(
-            ["node", str(ROOT / "src" / "bridge.js")],
-            input=json.dumps(data, ensure_ascii=False),
-            capture_output=True, text=True, encoding="utf-8", timeout=30,
-            cwd=ROOT, check=False,
-        )
-    except FileNotFoundError:
-        raise ValueError("Node.js 20+ is required and must be on PATH.") from None
-    except subprocess.TimeoutExpired:
-        raise ValueError("The workflow timed out.") from None
-    if result.returncode:
-        raise ValueError("The workflow could not process this file.")
-    try:
-        return json.loads(result.stdout)
-    except json.JSONDecodeError:
-        raise ValueError("The workflow returned an invalid result.") from None
+        with request.urlopen(req, timeout=30) as response:
+            return json.load(response)
+    except (error.URLError, TimeoutError, OSError, json.JSONDecodeError):
+        raise ValueError("The local API could not process the request. Start the app with python run.py.") from None
 
 
 def redact_source(message, route):

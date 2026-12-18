@@ -6,7 +6,7 @@ from collections import Counter
 import streamlit as st
 
 from review_support import (
-    ROOT, DISPOSITIONS, MAX_BYTES, load_input, make_export, redact_source, run_workflow,
+    ROOT, DISPOSITIONS, load_input, make_export, redact_source, request_workflow,
 )
 
 st.set_page_config(page_title="Kelvin Support Review", page_icon="📬", layout="wide")
@@ -26,7 +26,7 @@ fingerprint = hashlib.sha256(raw).hexdigest()
 if st.session_state.get("source_fingerprint") != fingerprint:
     try:
         data = load_input(raw)
-        rows = run_workflow(data)
+        rows = request_workflow(data)
     except ValueError as exc:
         st.error(str(exc))
         st.stop()

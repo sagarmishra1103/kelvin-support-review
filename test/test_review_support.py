@@ -9,7 +9,7 @@ class ReviewSupportTests(unittest.TestCase):
     def setUpClass(cls):
         cls.data = load_input((ROOT / "data" / "sample.json").read_bytes())
 
-    def test_bridge_matches_committed_queue(self):
+    def test_python_workflow_matches_committed_queue(self):
         expected = json.loads((ROOT / "output" / "review-queue.json").read_text(encoding="utf-8"))
         self.assertEqual(run_workflow(self.data), expected)
         self.assertEqual(len(expected), 24)

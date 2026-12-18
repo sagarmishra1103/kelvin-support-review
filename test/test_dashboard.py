@@ -1,7 +1,8 @@
 import importlib.util
 import unittest
+from unittest.mock import patch
 
-from review_support import ROOT
+from review_support import ROOT, run_workflow
 
 try:
     from streamlit.testing.v1 import AppTest
@@ -11,6 +12,11 @@ except ImportError:
 
 @unittest.skipIf(AppTest is None, "Install requirements.txt to test the dashboard")
 class DashboardTests(unittest.TestCase):
+    def setUp(self):
+        patcher = patch("review_support.request_workflow", side_effect=run_workflow)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def test_queue_and_privacy_filter(self):
         app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
         self.assertFalse(app.exception)
